@@ -1,0 +1,4 @@
+,cv_macro_f1,best_params
+LogisticRegression,0.5509,{'clf__C': '0.1'}
+RandomForest,0.6623,"{'clf__max_depth': '5', 'clf__min_samples_split': '5', 'clf__n_estimators': '300'}"
+GradientBoosting,0.6475,"{'clf__learning_rate': '0.05', 'clf__max_depth': '2', 'clf__n_estimators': '100'}"

@@ -1,0 +1,13 @@
+Model: RandomForest
+Accuracy: 0.6923
+Macro F1: 0.6240
+
+              precision    recall  f1-score   support
+
+    low risk       0.71      0.87      0.78        47
+    mid risk       0.50      0.29      0.36        21
+   high risk       0.76      0.70      0.73        23
+
+    accuracy                           0.69        91
+   macro avg       0.66      0.62      0.62        91
+weighted avg       0.67      0.69      0.67        91

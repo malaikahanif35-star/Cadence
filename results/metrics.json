@@ -1,0 +1,42 @@
+{
+  "winner": "RandomForest",
+  "cv_results": {
+    "LogisticRegression": {
+      "cv_macro_f1": 0.5509,
+      "best_params": {
+        "clf__C": "0.1"
+      }
+    },
+    "RandomForest": {
+      "cv_macro_f1": 0.6623,
+      "best_params": {
+        "clf__max_depth": "5",
+        "clf__min_samples_split": "5",
+        "clf__n_estimators": "300"
+      }
+    },
+    "GradientBoosting": {
+      "cv_macro_f1": 0.6475,
+      "best_params": {
+        "clf__learning_rate": "0.05",
+        "clf__max_depth": "2",
+        "clf__n_estimators": "100"
+      }
+    }
+  },
+  "test_accuracy": 0.6923,
+  "test_macro_f1": 0.624,
+  "labels": [
+    "low risk",
+    "mid risk",
+    "high risk"
+  ],
+  "feature_columns": [
+    "Age",
+    "SystolicBP",
+    "DiastolicBP",
+    "BS",
+    "BodyTemp",
+    "HeartRate"
+  ]
+}
