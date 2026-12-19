@@ -62,3 +62,46 @@ python pipeline.py
 ```
 
 This prints the train/test shapes, the class shares in both sets and the shape of the transformed data (8 features, mean about 0 and standard deviation about 1).
+
+
+## Modeling
+
+The model is trained in [`train_model.py`](train_model.py), which reuses the preprocessing pipeline from `pipeline.py`.
+
+### Models compared
+
+Three classifiers were tuned with `GridSearchCV` (5-fold stratified cross-validation, scored on macro F1 so all three risk classes count equally):
+
+- Logistic Regression
+- Random Forest
+- Gradient Boosting
+
+Tuning used the training data only. The winner was chosen by its cross-validation score and tested once on the held-out test set.
+
+### Results
+
+Random Forest was the best model.
+
+| Metric | Test set |
+|--------|----------|
+| Accuracy | 0.69 |
+| Macro F1 | 0.62 |
+
+| Class | Precision | Recall | F1 |
+|-------|-----------|--------|----|
+| Low risk | 0.71 | 0.87 | 0.78 |
+| Mid risk | 0.50 | 0.29 | 0.36 |
+| High risk | 0.76 | 0.70 | 0.73 |
+
+Mid risk is the weakest class, because it sits between low and high risk and is often confused with them. The small dataset (451 rows after removing duplicates) also limits the results.
+
+### Output files
+
+- `cadence_model.joblib`: the full pipeline (preprocessing and classifier), used by the API
+- `results/`: model comparison, classification report, confusion matrix and metrics
+
+### How to run
+
+```bash
+python train_model.py
+```
