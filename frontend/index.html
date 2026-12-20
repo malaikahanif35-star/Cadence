@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadence</title>
+  <style>
+    :root {
+      --paper: #f6efe3;
+      --card: #fffaf0;
+      --ink: #3b2a26;
+      --muted: #8a756c;
+      --accent: #8c3b4a;
+      --line: #e4d6c3;
+      --low: #4f7a4a;
+      --mid: #b9822b;
+      --high: #a8322d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 0 6px 24px rgba(80, 50, 30, 0.08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .tagline {
+      margin: 4px 0 22px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+      gap: 5px;
+    }
+
+    label small { color: var(--muted); }
+
+    input {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    button {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:hover { background: #742f3c; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    #result {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 6px solid var(--muted);
+      background: #fff;
+    }
+
+    #result h2 { margin: 0 0 6px; font-size: 1.3rem; }
+    #result p { margin: 0; color: var(--muted); }
+
+    #result.low { border-left-color: var(--low); }
+    #result.low h2 { color: var(--low); }
+    #result.mid { border-left-color: var(--mid); }
+    #result.mid h2 { color: var(--mid); }
+    #result.high { border-left-color: var(--high); }
+    #result.high h2 { color: var(--high); }
+    #result.error { border-left-color: var(--high); }
+    #result.error h2 { color: var(--high); }
+
+    .note {
+      margin: 20px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 460px) {
+      form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Cadence</h1>
+    <p class="tagline">Listening to the rhythm of maternal health</p>
+
+    <form id="form">
+      <label>Age <small>years</small>
+        <input type="number" name="Age" step="any" min="1" required>
+      </label>
+      <label>Systolic BP <small>mmHg</small>
+        <input type="number" name="SystolicBP" step="any" min="1" required>
+      </label>
+      <label>Diastolic BP <small>mmHg</small>
+        <input type="number" name="DiastolicBP" step="any" min="1" required>
+      </label>
+      <label>Blood sugar <small>mmol/L</small>
+        <input type="number" name="BS" step="any" min="1" required>
+      </label>
+      <label>Body temperature <small>°F</small>
+        <input type="number" name="BodyTemp" step="any" min="1" required>
+      </label>
+      <label>Heart rate <small>bpm</small>
+        <input type="number" name="HeartRate" step="any" min="1" required>
+      </label>
+      <button type="submit" id="btn">Predict risk</button>
+    </form>
+
+    <div id="result" hidden></div>
+
+    <p class="note">Student project. This is not medical advice.</p>
+  </main>
+
+  <script>
+    // Change this to the Render link once the backend is deployed.
+    // Example: "https://cadence-api.onrender.com"
+    const API_URL = "http://127.0.0.1:8000";
+
+    const form = document.getElementById("form");
+    const btn = document.getElementById("btn");
+    const box = document.getElementById("result");
+
+    const messages = {
+      low: "Vitals look low risk. Regular check-ups are enough.",
+      mid: "Moderate risk. Worth discussing with a doctor.",
+      high: "High risk. Please consult a doctor soon."
+    };
+
+    function show(kind, title, text) {
+      box.className = kind;
+      box.hidden = false;
+      box.innerHTML = "<h2></h2><p></p>";
+      box.querySelector("h2").textContent = title;
+      box.querySelector("p").textContent = text;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // build the body with the exact field names the API expects
+      const body = {};
+      new FormData(form).forEach((value, key) => {
+        body[key] = Number(value);
+      });
+
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+
+      try {
+        const res = await fetch(API_URL + "/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) {
+          show("error", "Invalid input", "Please check the values and try again.");
+          return;
+        }
+
+        const data = await res.json();
+        const label = String(data.prediction).toLowerCase();
+
+        let level = "mid";
+        if (label.includes("low")) level = "low";
+        if (label.includes("high")) level = "high";
+
+        show(level, data.prediction, messages[level]);
+      } catch (err) {
+        show("error", "Server not reachable", "The backend may be asleep. Wait a minute and try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Predict risk";
+      }
+    });
+  </script>
+</body>
+</html>

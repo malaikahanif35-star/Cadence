@@ -105,3 +105,19 @@ Mid risk is the weakest class, because it sits between low and high risk and is 
 ```bash
 python train_model.py
 ```
+
+## Frontend
+
+The web app is a single page in [`frontend/index.html`](frontend/index.html), built with plain HTML, CSS and JavaScript (no frameworks or external fonts).
+
+### How it works
+
+1. The user enters six values: Age, Systolic BP, Diastolic BP, Blood Sugar, Body Temperature and Heart Rate.
+2. On **Predict risk**, the page sends them to the `/predict` endpoint of the FastAPI backend.
+3. The backend returns `low risk`, `mid risk` or `high risk`, and the page shows it in a colour (green, amber or red) with a short message.
+
+If the backend is unreachable or the input is invalid, the page shows an error message instead.
+
+### Live app
+
+Live link: _to be added after deployment_
