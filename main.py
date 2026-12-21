@@ -1,4 +1,4 @@
-
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 import joblib
@@ -7,6 +7,14 @@ from pathlib import Path
 
 app = FastAPI(
     title="Cadence Maternal Health Risk Predictor"
+)
+
+#adding CORSE
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Load trained ML model
