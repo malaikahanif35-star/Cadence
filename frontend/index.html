@@ -6,14 +6,16 @@
   <title>Cadence</title>
   <style>
     :root {
-      --paper: #f6efe3;
-      --card: #fffaf0;
-      --ink: #3b2a26;
-      --muted: #8a756c;
+      --paper: #f4ebdc;
+      --card: #fffaf1;
+      --ink: #3a2a25;
+      --muted: #8a7468;
       --accent: #8c3b4a;
-      --line: #e4d6c3;
-      --low: #4f7a4a;
-      --mid: #b9822b;
+      --accent-dark: #6f2d3a;
+      --gold: #b08d57;
+      --line: #e3d3bd;
+      --low: #5a7d4e;
+      --mid: #c08a2e;
       --high: #a8322d;
     }
 
@@ -22,175 +24,348 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--paper);
       color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 32px 16px;
+      font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(176, 141, 87, 0.18), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(140, 59, 74, 0.12), transparent 40%),
+        var(--paper);
+      padding: 36px 16px 48px;
     }
 
-    .card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 28px 26px;
-      box-shadow: 0 6px 24px rgba(80, 50, 30, 0.08);
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
     }
 
-    h1 {
+    /* ---------- header ---------- */
+    header { text-align: center; margin-bottom: 22px; }
+
+    header h1 {
       margin: 0;
-      font-size: 2rem;
-      letter-spacing: 1px;
+      font-size: 2.6rem;
+      font-weight: normal;
+      letter-spacing: 6px;
+      text-transform: uppercase;
       color: var(--accent);
     }
 
-    .tagline {
-      margin: 4px 0 22px;
-      color: var(--muted);
+    header p {
+      margin: 6px 0 0;
       font-style: italic;
+      color: var(--muted);
+    }
+
+    .ecg {
+      width: 100%;
+      max-width: 340px;
+      height: 46px;
+      margin: 14px auto 0;
+      display: block;
+    }
+
+    .ecg path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: draw 3.2s ease-out forwards;
+    }
+
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* ---------- card ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 10px 30px rgba(80, 50, 30, 0.10);
+      position: relative;
+    }
+
+    /* thin gold inner frame for the vintage feel */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(176, 141, 87, 0.45);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: normal;
+      color: var(--ink);
+    }
+
+    .hint {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     form {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px 16px;
+      gap: 16px 16px;
     }
 
-    label {
-      display: flex;
-      flex-direction: column;
+    .field { display: flex; flex-direction: column; gap: 5px; }
+
+    .field label {
       font-size: 0.9rem;
-      gap: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
 
-    label small { color: var(--muted); }
+    .field label small {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.3px;
+    }
 
     input {
-      padding: 9px 10px;
+      width: 100%;
+      padding: 10px 11px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 9px;
       background: #fff;
+      color: var(--ink);
       font-size: 1rem;
       font-family: inherit;
-      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(140, 59, 74, 0.15);
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
     }
 
     button {
-      grid-column: 1 / -1;
-      margin-top: 6px;
-      padding: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      border-radius: 9px;
+      cursor: pointer;
+      padding: 12px 16px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    #btn {
+      flex: 1;
       border: none;
-      border-radius: 8px;
       background: var(--accent);
       color: #fff;
-      font-size: 1rem;
-      font-family: inherit;
-      cursor: pointer;
+      letter-spacing: 0.5px;
     }
 
-    button:hover { background: #742f3c; }
-    button:disabled { opacity: 0.6; cursor: wait; }
+    #btn:hover { background: var(--accent-dark); }
+    #btn:disabled { opacity: 0.65; cursor: wait; }
 
+    #example {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+    }
+
+    #example:hover { background: rgba(176, 141, 87, 0.15); }
+
+    /* ---------- result ---------- */
     #result {
       margin-top: 22px;
-      padding: 16px;
-      border-radius: 10px;
-      border-left: 6px solid var(--muted);
+      padding: 18px 18px 16px;
+      border-radius: 12px;
       background: #fff;
+      border: 1px solid var(--line);
+      animation: rise 0.45s ease-out;
     }
 
-    #result h2 { margin: 0 0 6px; font-size: 1.3rem; }
-    #result p { margin: 0; color: var(--muted); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-    #result.low { border-left-color: var(--low); }
-    #result.low h2 { color: var(--low); }
-    #result.mid { border-left-color: var(--mid); }
-    #result.mid h2 { color: var(--mid); }
-    #result.high { border-left-color: var(--high); }
-    #result.high h2 { color: var(--high); }
-    #result.error { border-left-color: var(--high); }
-    #result.error h2 { color: var(--high); }
+    #result .label {
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
-    .note {
-      margin: 20px 0 0;
+    #result h3 {
+      margin: 4px 0 12px;
+      font-size: 1.7rem;
+      font-weight: normal;
+      text-transform: capitalize;
+    }
+
+    #result p.msg { margin: 12px 0 0; color: var(--muted); line-height: 1.45; }
+
+    .meter { display: flex; gap: 6px; }
+
+    .meter span {
+      flex: 1;
+      height: 10px;
+      border-radius: 6px;
+      background: var(--line);
+      transition: background 0.3s;
+    }
+
+    .meter-names {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    #result.low h3 { color: var(--low); }
+    #result.mid h3 { color: var(--mid); }
+    #result.high h3 { color: var(--high); }
+    #result.error h3 { color: var(--high); }
+
+    #result.low .meter span:nth-child(1) { background: var(--low); }
+    #result.mid .meter span:nth-child(-n+2) { background: var(--mid); }
+    #result.high .meter span { background: var(--high); }
+    #result.error .meter, #result.error .meter-names { display: none; }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
-      text-align: center;
     }
 
-    @media (max-width: 460px) {
+    @media (max-width: 480px) {
+      header h1 { font-size: 2rem; letter-spacing: 4px; }
       form { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ecg path { animation: none; stroke-dashoffset: 0; }
+      #result { animation: none; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Cadence</h1>
-    <p class="tagline">Listening to the rhythm of maternal health</p>
+  <div class="wrap">
+    <header>
+      <h1>Cadence</h1>
+      <p>Listening to the rhythm of maternal health</p>
+      <svg class="ecg" viewBox="0 0 340 46" aria-hidden="true">
+        <path d="M0 24 H70 L80 24 L88 8 L98 40 L108 16 L114 24 H190 L200 24 L208 8 L218 40 L228 16 L234 24 H340"/>
+      </svg>
+    </header>
 
-    <form id="form">
-      <label>Age <small>years</small>
-        <input type="number" name="Age" step="any" min="1" required>
-      </label>
-      <label>Systolic BP <small>mmHg</small>
-        <input type="number" name="SystolicBP" step="any" min="1" required>
-      </label>
-      <label>Diastolic BP <small>mmHg</small>
-        <input type="number" name="DiastolicBP" step="any" min="1" required>
-      </label>
-      <label>Blood sugar <small>mmol/L</small>
-        <input type="number" name="BS" step="any" min="1" required>
-      </label>
-      <label>Body temperature <small>°F</small>
-        <input type="number" name="BodyTemp" step="any" min="1" required>
-      </label>
-      <label>Heart rate <small>bpm</small>
-        <input type="number" name="HeartRate" step="any" min="1" required>
-      </label>
-      <button type="submit" id="btn">Predict risk</button>
-    </form>
+    <main class="card">
+      <h2>Maternal health check</h2>
+      <p class="hint">Enter the six vital signs below. Values must be greater than zero.</p>
 
-    <div id="result" hidden></div>
+      <form id="form">
+        <div class="field">
+          <label for="Age">Age <small>years</small></label>
+          <input type="number" id="Age" name="Age" step="any" min="1" placeholder="e.g. 25" required>
+        </div>
+        <div class="field">
+          <label for="SystolicBP">Systolic BP <small>mmHg</small></label>
+          <input type="number" id="SystolicBP" name="SystolicBP" step="any" min="1" placeholder="e.g. 120" required>
+        </div>
+        <div class="field">
+          <label for="DiastolicBP">Diastolic BP <small>mmHg</small></label>
+          <input type="number" id="DiastolicBP" name="DiastolicBP" step="any" min="1" placeholder="e.g. 80" required>
+        </div>
+        <div class="field">
+          <label for="BS">Blood sugar <small>mmol/L</small></label>
+          <input type="number" id="BS" name="BS" step="any" min="1" placeholder="e.g. 7" required>
+        </div>
+        <div class="field">
+          <label for="BodyTemp">Body temperature <small>°F</small></label>
+          <input type="number" id="BodyTemp" name="BodyTemp" step="any" min="1" placeholder="e.g. 98" required>
+        </div>
+        <div class="field">
+          <label for="HeartRate">Heart rate <small>bpm</small></label>
+          <input type="number" id="HeartRate" name="HeartRate" step="any" min="1" placeholder="e.g. 76" required>
+        </div>
 
-    <p class="note">Student project. This is not medical advice.</p>
-  </main>
+        <div class="actions">
+          <button type="submit" id="btn">Predict risk</button>
+          <button type="button" id="example">Try example</button>
+        </div>
+      </form>
+
+      <div id="result" hidden>
+        <p class="label">Predicted risk level</p>
+        <h3 id="level"></h3>
+        <div class="meter"><span></span><span></span><span></span></div>
+        <div class="meter-names"><span>Low</span><span>Mid</span><span>High</span></div>
+        <p class="msg" id="msg"></p>
+      </div>
+    </main>
+
+    <footer>Student project. This is not medical advice.</footer>
+  </div>
 
   <script>
-    // Change this to the Render link once the backend is deployed.
-    // Example: "https://cadence-api.onrender.com"
-    const API_URL = "http://127.0.0.1:8000";
+    // Change this to the deployed backend link once it is live.
+    // Example: "https://cadence-api.onrender.com"  (no slash at the end)
+    const API_URL = "https://cadence-one-pied.vercel.app";
 
     const form = document.getElementById("form");
     const btn = document.getElementById("btn");
+    const exampleBtn = document.getElementById("example");
     const box = document.getElementById("result");
+    const levelEl = document.getElementById("level");
+    const msgEl = document.getElementById("msg");
 
     const messages = {
       low: "Vitals look low risk. Regular check-ups are enough.",
-      mid: "Moderate risk. Worth discussing with a doctor.",
+      mid: "Moderate risk. It is worth discussing these readings with a doctor.",
       high: "High risk. Please consult a doctor soon."
+    };
+
+    // sample values so the page can be demoed quickly
+    const sample = {
+      Age: 25, SystolicBP: 130, DiastolicBP: 80,
+      BS: 15, BodyTemp: 98, HeartRate: 86
     };
 
     function show(kind, title, text) {
       box.className = kind;
       box.hidden = false;
-      box.innerHTML = "<h2></h2><p></p>";
-      box.querySelector("h2").textContent = title;
-      box.querySelector("p").textContent = text;
+      levelEl.textContent = title;
+      msgEl.textContent = text;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+
+    exampleBtn.addEventListener("click", () => {
+      for (const key in sample) {
+        form.elements[key].value = sample[key];
+      }
+      box.hidden = true;
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // build the body with the exact field names the API expects
+      // body keys must match the backend's field names exactly
       const body = {};
       new FormData(form).forEach((value, key) => {
         body[key] = Number(value);

@@ -35,7 +35,7 @@ from sklearn.metrics import (
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
 
-from pipeline import build_preprocessing_pipeline as build_preprocessor
+from pipeline import build_preprocessing_pipeline as build_preprocessor, ALL_FEATURES
 
 # ---------------------------------------------------------------------------
 # Settings
@@ -188,7 +188,8 @@ with open("results/metrics.json", "w") as f:
 clf_step = best_model.named_steps["clf"]
 if hasattr(clf_step, "feature_importances_"):
     try:
-        names = best_model.named_steps["prep"].get_feature_names_out()
+        # the preprocessing keeps the column order of ALL_FEATURES (6 raw + PulsePressure + MAP)
+        names = ALL_FEATURES
         imp = pd.Series(clf_step.feature_importances_, index=names).sort_values(ascending=False)
         imp.to_csv("results/feature_importances.csv", header=["importance"])
         print("\nFeature importances:\n", imp.round(3))
