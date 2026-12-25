@@ -120,4 +120,4 @@ If the backend is unreachable or the input is invalid, the page shows an error m
 
 ### Live app
 
-Live link: _to be added after deployment_
+Live link: (https://cadence-frontend-sage.vercel.app)
