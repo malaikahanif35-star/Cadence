@@ -26,9 +26,11 @@
       min-height: 100vh;
       color: var(--ink);
       font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+      /* soft glows on top, then a faint medical pattern (cross, heart, heartbeat line) */
       background:
         radial-gradient(circle at 15% 10%, rgba(176, 141, 87, 0.18), transparent 45%),
         radial-gradient(circle at 90% 90%, rgba(140, 59, 74, 0.12), transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%238c3b4a' stroke-opacity='0.14' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 16v16M22 24h16'/%3E%3Cpath d='M112 62v16M104 70h16'/%3E%3Cpath d='M48 106C34 96 38 84 48 90C58 84 62 96 48 106Z'/%3E%3Cpath d='M0 140h40l6-14 8 28 8-20 5 6h93'/%3E%3C/g%3E%3C/svg%3E"),
         var(--paper);
       padding: 36px 16px 48px;
     }
