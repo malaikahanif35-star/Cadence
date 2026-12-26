@@ -273,7 +273,7 @@ The application also handles invalid inputs and backend connection errors by dis
 | Component | Technology | Platform |
 |---|---|---|
 | Frontend | HTML, CSS, JavaScript | Vercel |
-| Backend | FastAPI | Render |
+| Backend | FastAPI | Vercel |
 | Machine Learning Model | Scikit-learn Pipeline | Joblib |
 
 ## Technologies Used
